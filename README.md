@@ -4,10 +4,11 @@
 
 # Construction Ops
 
-**The operations app I built to run my steel building and construction company.**
+**A lasting system that gives May Construction's office and crew one place to run every job.**
 
-Time clock, job costing, profit and loss, invoices and time off, all in one place.
-It works in English and Spanish, on a desktop in the office or a phone on the job site.
+Crew clock in from their phones, request time off and see a clear path to their next raise.
+The office sees every job's hours, costs and profit as the work happens.
+All in English and Spanish, on a desktop in the office or a phone on the job site.
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
