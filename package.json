@@ -2,6 +2,8 @@
   "name": "construction-ops",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Troy May",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

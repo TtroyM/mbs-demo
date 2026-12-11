@@ -1,0 +1,27 @@
+Copyright (c) 2026 Troy May. All rights reserved.
+
+This repository and everything in it, including the source code, design,
+text, images, logos and screenshots, is the original work of Troy May and is
+protected by copyright law.
+
+It is made public only so it can be viewed as an example of my work. Viewing
+it does not give you any rights to it.
+
+You may NOT, without my prior written permission:
+
+  - copy, reproduce or redistribute any part of it
+  - use it, run it or deploy it, for personal or commercial purposes
+  - modify it or create works based on it
+  - sell, sublicense or include it in any other product or service
+
+Forking this repository on GitHub, as GitHub's Terms of Service allow, does
+not grant any of the rights above.
+
+The May Construction and May Building Solutions names and logos are
+trademarks of their owners and may not be used.
+
+Third-party open-source packages this project depends on (listed in
+package.json) remain under their own licenses.
+
+For permission requests, contact me through my GitHub profile:
+https://github.com/TtroyM

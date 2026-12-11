@@ -117,9 +117,11 @@ The app holds pay rates and company finances, so security was built in from the 
 - **Database locked down.** Row Level Security is on for every table, so the database can't be read through Supabase's public API. Only the app's server can reach it.
 - **Strict browser headers.** Content Security Policy, HSTS, clickjacking protection, and no search engine indexing.
 
-## Run it yourself
+## How it runs
 
-You'll need Node.js 22+ and a free [Supabase](https://supabase.com) project (any PostgreSQL database works).
+These steps show how the project is set up. Running, deploying or reusing it needs my written permission (see [License](#license)).
+
+It needs Node.js 22+ and a [Supabase](https://supabase.com) project (any PostgreSQL database works).
 
 ```bash
 npm ci
@@ -155,8 +157,14 @@ supabase/schema.sql Database tables
 scripts/            Database setup and the demo seed
 ```
 
+## License
+
+**Copyright © 2026 Troy May. All rights reserved.**
+
+This code is public so it can be viewed as an example of my work. It is not open source. You may not copy, use, modify or redistribute any part of it without my written permission. See [LICENSE](LICENSE) for the full terms.
+
 ---
 
 <div align="center">
-<sub>Designed and built for May Construction LLC.</sub>
+<sub>Designed and built by Troy May for May Construction LLC. © 2026 Troy May. All rights reserved.</sub>
 </div>
