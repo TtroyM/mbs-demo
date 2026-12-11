@@ -2,9 +2,9 @@
 
 <img src="public/brand/logo-full-color.svg" alt="May Construction logo" width="140" />
 
-# Construction Ops
+# MBS Ops
 
-**A lasting system that gives May Construction's office and crew one place to run every job.**
+**A lasting system that gives MBS office and crew one place to run every job.**
 
 Crew clock in from their phones, request time off and see a clear path to their next raise.
 The office sees every job's hours, costs and profit as the work happens.
