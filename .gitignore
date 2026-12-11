@@ -1,0 +1,30 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Secrets: AUTH_SECRET, SETUP_CODE, database keys. Never commit these.
+.env
+.env*
+!.env.example
+
+# Local data store (users with password hashes, pay rates, invoices).
+# Dev only; replaced by the hosted database.
+.data/
+
+# Business documents kept next to the code, not part of the app
+*.xlsx
+*.pdf
+May Construction Logo Package/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Raw photos downloaded from Google Drive (only optimized copies go in public/)
+No GC listed*/
+photos-to-sort/
+
+# Claude Code settings and installed skills (not part of the app)
+.claude/

@@ -1,0 +1,36 @@
+# Wipes the public demo every night and refills it with the made-up company
+# (scripts/db-seed-demo.mjs), so whatever visitors changed is gone and the
+# dates stay current. Touches only the DEMO database.
+#
+# Setup: GitHub > the repo > Settings > Secrets and variables > Actions >
+# New repository secret, named DEMO_DATABASE_URL, holding the demo Supabase
+# project's Session pooler URI. Without that secret this does nothing.
+
+name: Reset demo
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 09:00 UTC: 3 or 4am in the US Central time zone
+  workflow_dispatch: # also a "Run workflow" button on the Actions tab
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEMO_DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+    steps:
+      - name: Skip when the demo isn't set up
+        if: env.DEMO_DATABASE_URL == ''
+        run: echo "No DEMO_DATABASE_URL secret, nothing to reset."
+      - uses: actions/checkout@v4
+        if: env.DEMO_DATABASE_URL != ''
+      - uses: actions/setup-node@v4
+        if: env.DEMO_DATABASE_URL != ''
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.DEMO_DATABASE_URL != ''
+        run: npm ci
+      - if: env.DEMO_DATABASE_URL != ''
+        run: node scripts/db-seed-demo.mjs

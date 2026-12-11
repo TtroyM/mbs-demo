@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+ * May Construction brand palette, taken from the logo package
+ * (May Construction Logo Package/02 Full Color Logo).
+ * Use as Tailwind utilities, e.g. bg-brand-green-dark, text-brand-yellow.
+ */
+@theme {
+  --color-brand-green-dark: #344d30; /* shield outline, primary dark */
+  --color-brand-green: #396c34; /* cloverleaf, primary */
+  --color-brand-green-deep: #283c25; /* hover/active shade of green-dark */
+  --color-brand-brown: #513c2d; /* shield field */
+  --color-brand-yellow: #ffde21; /* stripes, accent */
+  --color-brand-ground: #f1f2ee; /* app background: cool concrete grey */
+
+  /* Semantic roles. Components use these, not raw hex. */
+  --color-surface: #ffffff; /* cards, tables, forms */
+  --color-surface-sunk: #f5f6f5; /* sticky table columns, quiet panels */
+  --color-profit: #396c34;
+  --color-loss: #b91c1c;
+
+  /* Cost categories on Profit and loss. Every one is also labeled in a legend. */
+  --color-cost-pay: #9c5524;
+  --color-cost-overtime: #c48a00;
+  --color-cost-burden: #3d74c4;
+  --color-cost-overhead: #6b4fa0;
+  --color-cost-equipment: #0e7c86;
+  --color-cost-expenses: #5b6576;
+  --color-cost-uncovered: #9f1f5c;
+
+  /* The dashboard's year donut: profit (--color-profit), then these, in this order.
+     Checked with the dataviz palette validator against every pair, since a donut wraps around. */
+  --color-year-labor: #3d74c4;
+  --color-year-overhead: #c48a00;
+  --color-year-equipment: #c2508f;
+
+  /* Barlow comes from highway signage; the condensed cut is for titles and figures. */
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  /* Pages ease up into place on navigation (see app/(app)/template.tsx). */
+  --animate-page-in: page-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Height of the phone tab bar (see components/layout/sidebar.tsx). Zero on desktop, where there isn't one. */
+:root {
+  --tabbar: calc(4rem + env(safe-area-inset-bottom));
+}
+@media (width >= 64rem) {
+  :root {
+    --tabbar: 0px;
+  }
+}
+
+body {
+  @apply bg-brand-ground text-slate-900 antialiased;
+  /*
+   * A soft green glow at the top that settles into the concrete grey further down,
+   * so the background isn't flat. Fixed-height (not background-attachment: fixed,
+   * which phones ignore), then the plain grey carries on for long pages.
+   */
+  background-image:
+    radial-gradient(ellipse 90% 420px at 50% 0, rgb(57 108 52 / 0.12), transparent),
+    linear-gradient(to bottom, #e6eae2, var(--color-brand-ground) 640px);
+  background-repeat: no-repeat;
+}
+
+/* Short headings wrap evenly instead of leaving one word on its own line. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Tailwind v4 leaves buttons with the arrow cursor; anything clickable gets the hand. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+select:not(:disabled),
+label:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* No double-tap zoom delay on phones. */
+a,
+button,
+input,
+select,
+summary,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Keyboard focus is always visible, on both light and green backgrounds. */
+:focus-visible {
+  outline: 3px solid var(--color-brand-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-brand-green-deep);
+  border-radius: 4px;
+}
+
+/* Printing (invoices): white paper, no app chrome, nothing cut off. */
+@media print {
+  body {
+    background: white;
+    background-image: none;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Shared controls. Every button and field is at least 44px tall (a gloved
+ * thumb on a job site), and fields use 16px text so phones don't zoom in.
+ */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[15px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-green text-white hover:bg-brand-green-dark active:bg-brand-green-deep;
+}
+/* Main action on a photo banner, where a green button would disappear. */
+@utility btn-accent {
+  @apply btn bg-brand-yellow font-semibold text-brand-green-deep shadow-md shadow-black/20 hover:bg-yellow-300 active:bg-yellow-400;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-300 bg-surface text-slate-700 hover:border-slate-400 hover:bg-slate-50 active:bg-slate-100;
+}
+/* Quiet text action, e.g. Cancel or Remove. Still a full-size target. */
+@utility btn-quiet {
+  @apply btn px-2 font-medium text-slate-600 underline underline-offset-4 hover:text-slate-900;
+}
+@utility btn-danger-quiet {
+  @apply btn px-2 font-medium text-slate-600 underline underline-offset-4 hover:text-loss;
+}
+@utility field {
+  @apply block min-h-11 w-full rounded-md border border-slate-300 bg-surface px-3 py-2 text-base text-slate-900 transition-colors duration-150 placeholder:text-slate-500 hover:border-slate-400 focus:border-brand-green focus:ring-2 focus:ring-brand-green/25 focus:outline-none disabled:bg-slate-100 disabled:opacity-70;
+}
